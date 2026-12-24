@@ -1,0 +1,60 @@
+@font-face { font-family: Bricolage; src: url(font.woff2) format("woff2"); font-weight: 200 800; font-display: swap; }
+
+/* Change these five colors to change the whole site. */
+:root {
+  --ink: #181b3f;
+  --blue: #3f51c9;
+  --pale: #cfd7fb;
+  --paper: #f6f7fe;
+  --hit: #ffc93c;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 400 1.125rem/1.65 Bricolage, "Trebuchet MS", sans-serif; }
+.wrap { max-width: 72rem; margin: 0 auto; padding-inline: clamp(1.1rem, 4vw, 3rem); }
+a { color: inherit; text-decoration-color: var(--blue); text-decoration-thickness: 2px; text-underline-offset: .2em; }
+a:hover { color: var(--blue); }
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+h1, h2 { margin: 0; line-height: 1; letter-spacing: -.02em; text-wrap: balance; }
+h2 { font-size: 1.9rem; font-weight: 700; }
+button { font: inherit; font-weight: 650; color: #fff; background: var(--ink); border: 0; border-radius: .3rem; padding: .5rem 1.1rem; min-height: 2.75rem; cursor: pointer; }
+button:hover { background: var(--blue); }
+
+.top { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 32rem); gap: 2rem clamp(2rem, 6vw, 6rem); align-items: center; padding-block: clamp(1.5rem, 4vw, 3.5rem); }
+.intro h1 { font-size: clamp(4rem, 11vw, 8.500rem); font-weight: 800; line-height: .84; margin-bottom: 1.6rem; }
+.intro p { font-size: 1.35rem; line-height: 1.45; max-width: 24ch; margin: 0 0 1rem; }
+
+.game h2 { font-size: 1.35rem; margin-bottom: .8rem; }
+#board { position: relative; width: 100%; aspect-ratio: 1; overflow: hidden; border-radius: .3rem; background: var(--pale); }
+#board i, #board b { position: absolute; left: 0; top: 0; width: 12.5%; height: 12.5%; }
+#board .light { background: var(--pale); }
+#board .dark { background: var(--blue); }
+#board .hit { background: var(--hit); }
+#board b { transition: transform .35s ease, opacity .2s; }
+#board .gone { opacity: 0; }
+#board svg { display: block; width: 100%; height: 100%; stroke-width: 1.6; stroke-linejoin: round; }
+#board .white svg { fill: #fff; stroke: var(--ink); }
+#board .black svg { fill: var(--ink); stroke: #fff; stroke-width: 1.1; }
+#board .cut { fill: none; } #board .black .eye { fill: #fff; } #board .white .eye { fill: var(--ink); }
+#say { margin: .7rem 0; font-weight: 600; min-height: 1.65em; }
+.controls { display: flex; align-items: center; gap: .6rem; }
+.controls #play { min-width: 7.2rem; }
+.controls #back, .controls #next { padding: 0; width: 2.75rem; flex: none; display: grid; place-items: center; }
+.controls svg { width: 1.25rem; fill: none; stroke: currentColor; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+.controls input { flex: 1; min-width: 0; accent-color: var(--blue); }
+
+#stories { padding-block: clamp(2rem, 5vw, 4rem); }
+.row { display: flex; justify-content: space-between; align-items: center; gap: 1rem; min-height: 2.75rem; }
+#stories h2 { font-size: clamp(2.2rem, 5vw, 3.5rem); font-weight: 800; }
+.stories { list-style: none; margin: 1.4rem 0 0; padding: 0; }
+.stories li { border-top: 2px solid var(--ink); }
+.stories a { display: block; padding: 1rem 0; font-size: clamp(1.3rem, 3vw, 1.8rem); font-weight: 600; line-height: 1.2; text-decoration: none; }
+.stories a:hover { background: var(--hit); color: var(--ink); padding-left: .8rem; }
+
+.bar { display: flex; justify-content: space-between; padding-block: 1.3rem; font-weight: 600; }
+.story { max-width: 46rem; padding-block: 1.5rem 3rem; font-size: 1.2rem; line-height: 1.7; }
+.story h1 { font-size: clamp(2.4rem, 7vw, 4rem); font-weight: 800; margin-bottom: 1.8rem; }
+.story p { margin: 0 0 1.1em; }
+footer { padding-block: 2.5rem; font-size: 1rem; }
+[hidden] { display: none; }
+@media (max-width: 56rem) { .top { grid-template-columns: minmax(0, 1fr); } .intro p { max-width: 34ch; } .game { max-width: 34rem; } }
+@media (prefers-reduced-motion: reduce) { #board b { transition: none; } }

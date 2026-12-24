@@ -1,0 +1,33 @@
+---
+layout: base
+---
+<main class="wrap">
+  <section class="top">
+    <div class="intro">
+      <h1>{{ site.title }}</h1>
+      {{ content }}
+      <p><a href="#stories">Read the stories</a></p>
+    </div>
+    <div class="game">
+      <h2>Daren beats Dad, 2021</h2>
+      <div id="board" role="img" aria-label="Chess board"></div>
+      <p id="say" aria-live="off"></p>
+      <div class="controls">
+        <button id="play" type="button">Play</button>
+        <button id="back" type="button" aria-label="Back one move"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12.5 4l-6 6 6 6"/></svg></button>
+        <input id="bar" type="range" min="0" value="0" aria-label="Move number">
+        <button id="next" type="button" aria-label="Forward one move"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7.5 4l6 6-6 6"/></svg></button>
+      </div>
+    </div>
+  </section>
+  <section id="stories">
+    <div class="row"><h2>Stories</h2><button id="random" type="button" hidden>Surprise me</button></div>
+    {% assign n = 0 %}
+    <ul class="stories">
+    {% for p in site.pages %}{% if p.path contains "stories/" %}{% assign n = n | plus: 1 %}
+      <li><a href="{{ p.url }}">{{ p.title }}</a></li>
+    {% endif %}{% endfor %}
+    </ul>
+    {% if n == 0 %}<p class="none">The first story is on its way.</p>{% endif %}
+  </section>
+</main>

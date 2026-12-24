@@ -1,11 +1,6 @@
-# Daren Hu
+---
+layout: home
+title: Daren Hu
+---
 
-Welcome to my site!
-
-## Stories
-
-- Coming soon
-
-## Chess
-
-- Coming soon
+I write stories and play chess. This is where I put both.

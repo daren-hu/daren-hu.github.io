@@ -1,0 +1,11 @@
+# Settings for the whole site.
+title: Daren Hu
+description: Stories and chess by Daren Hu
+exclude: [README.md]
+
+# Every file in the stories folder uses the story page design.
+defaults:
+  - scope: { path: "" }
+    values: { layout: "home" }
+  - scope: { path: "stories" }
+    values: { layout: "story" }
