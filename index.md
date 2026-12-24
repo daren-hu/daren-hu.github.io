@@ -1,6 +1,6 @@
 # Daren Hu
 
-Welcome to my site.
+Welcome to my site!
 
 ## Stories
 
